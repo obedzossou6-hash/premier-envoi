@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présences 2026 - Chorale St Gabriel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; }
+        .titre-eglise { font-family: 'Cinzel', serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active { background-color: #1e3a8a; color: white; border-color: #1e3a8a; }
+        input[type="checkbox"]:disabled { opacity: 0.8; cursor: default; }
+    </style>
+</head>
+<body class="p-2 md:p-8">
+
+    <header class="text-center mb-8">
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/2628463261580794907_0" alt="Logo Arc-en-ciel" class="mx-auto w-40 mb-4">
+        <h1 class="titre-eglise text-2xl md:text-4xl text-blue-900 font-bold uppercase">Paroisse Saint Gabriel de Missessinto</h1>
+        <h2 class="text-lg md:text-xl text-orange-600 font-semibold">CHORALE LES CHANTRES DU PÈRE CÉLESTE</h2>
+        <p class="text-gray-500 font-bold mt-2 underline decoration-blue-500 decoration-2">FICHE DE PRÉSENCE ANNUELLE 2026</p>
+    </header>
+
+    <div class="flex flex-wrap justify-center gap-2 mb-8 max-w-5xl mx-auto">
+        <button onclick="showMonth('janvier')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Jan</button>
+        <button onclick="showMonth('fevrier')" class="tab-btn active px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Fév</button>
+        <button onclick="showMonth('mars')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Mars</button>
+        <button onclick="showMonth('avril')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Avr</button>
+        <button onclick="showMonth('mai')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Mai</button>
+        <button onclick="showMonth('juin')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Juin</button>
+        <button onclick="showMonth('juillet')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Juil</button>
+        <button onclick="showMonth('aout')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Août</button>
+        <button onclick="showMonth('septembre')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Sept</button>
+        <button onclick="showMonth('octobre')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Oct</button>
+        <button onclick="showMonth('novembre')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Nov</button>
+        <button onclick="showMonth('decembre')" class="tab-btn px-4 py-2 border-2 border-blue-800 text-blue-800 rounded-full font-bold transition-all hover:bg-blue-100">Déc</button>
+    </div>
+
+    <div id="container-tableaux" class="max-w-7xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200">
+        </div>
+
+    <script>
+        const choristes = [
+            "ADJASSA Stéphane", "ADOHOUANNON Murielle", "AHOUANDJINOU Déborah", "AHOUANDJINOU Elisabeth",
+            "AHOUANSSOU Élodie", "AHOUANSSOU Juvens", "AHOUANSSOU Marlène", "AÏDOMONAN Godfroy",
+            "AÏDOMONAN Hermione", "AÏDOMONAN Ronald", "CATHERINE ??", "HOUNGNOBO Génialle",
+            "HOUNNOU Léon", "KAKLABA Simon", "KPANOU Abel", "KPOCLOUNON Blandine",
+            "KPOCLOUNON Vanessa", "LAY Mauricette", "LINDJI Amandine", "LINDJI Aubierge",
+            "LINDJI Océane", "LINDJI Victoire", "LOKOSSOU Anges", "WANKPO Maurel",
+            "YANSUNNU Didier", "ZINSOU Stella", "ZOSSOU Denis", "ZOSSOU Flavienne",
+            "ZOSSOU Nathanaël", "ZOSSOU Obed", "ZOSSOU Sylvie", "ZOSSOU Ulrich"
+        ];
+
+        // Configuration des jours de répétition pour 2026 (Mercredis et Samedis)
+        function getRepetitions(month, year) {
+            let dates = [];
+            let date = new Date(year, month, 1);
+            while (date.getMonth() === month) {
+                if (date.getDay() === 3 || date.getDay() === 6) { // 3 = Mercredi, 6 = Samedi
+                    let day = date.getDate();
+                    let dayName = date.getDay() === 3 ? "Mer" : "Sam";
+                    dates.push(`${dayName} ${day < 10 ? '0'+day : day}`);
+                }
+                date.setDate(date.getDate() + 1);
+            }
+            return dates;
+        }
+
+        const moisNoms = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
+
+        function renderTable(monthIndex) {
+            const container = document.getElementById('container-tableaux');
+            const dates = getRepetitions(monthIndex, 2026);
+            const nomMoisLong = new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(new Date(2026, monthIndex));
+
+            let html = `
+                <div class="p-4 bg-blue-900 text-white flex justify-between items-center uppercase font-bold tracking-widest">
+                    <span>Mois de ${nomMoisLong} 2026</span>
+                    <span class="text-xs opacity-70">Répétitions : Mercredis & Samedis</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-100 text-blue-900 text-[10px] md:text-xs uppercase border-b">
+                                <th class="p-3 border-r sticky left-0 bg-gray-100 z-10">Nom du Choriste</th>
+                                ${dates.map(d => `<th class="p-2 border-r text-center">${d}</th>`).join('')}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${choristes.map(nom => `
+                                <tr class="hover:bg-blue-50 border-b transition-colors">
+                                    <td class="p-2 border-r font-medium text-xs md:text-sm text-blue-900 sticky left-0 bg-white z-10">${nom}</td>
+                                    ${dates.map(() => `<td class="p-2 border-r text-center"><input type="checkbox" disabled class="w-4 h-4 accent-green-600"></td>`).join('')}
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
+            container.innerHTML = html;
+        }
+
+        function showMonth(monthId) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Render table for selected month
+            const monthIndex = moisNoms.indexOf(monthId);
+            renderTable(monthIndex);
+        }
+
+        // Afficher Février par défaut (Index 1)
+        renderTable(1);
+    </script>
+
+    <footer class="text-center mt-12 text-gray-400 text-sm">
+        <p>© 2026 Paroisse Saint Gabriel - Tous droits réservés</p>
+    </footer>
+
+</body>
+</html>
